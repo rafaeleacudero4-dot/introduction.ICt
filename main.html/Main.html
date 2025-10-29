@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Introduction to ICT — 20-question Quiz</title>
+    <style>
+        :root {
+            --bg: #f6f8fb;
+            --card: #ffffff;
+            --accent: #2b6df6;
+            --muted: #6b7280
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial;
+            margin: 0;
+            background: linear-gradient(180deg, #f6f8fb, #eef2ff);
+            color: #0f172a
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 20px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06)
+        }
+
+        .question {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #eef2ff
+        }
+
+        .q-title {
+            font-weight: 600;
+            margin-bottom: 8px
+        }
+
+        .options {
+            display: grid;
+            gap: 8px
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e6eefc;
+            cursor: pointer
+        }
+
+        .option input {
+            accent-color: var(--accent)
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 12px
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: 0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        button.secondary {
+            background: #fff;
+            border: 1px solid #dbeafe;
+            color: var(--accent)
+        }
+
+        .result {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #e6eefc
+        }
+
+        .correct {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0
+        }
+
+        .wrong {
+            background: #fff1f2;
+            border: 1px solid #fecaca
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        footer {
+            margin-top: 18px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        @media (max-width:640px) {
+            .wrap {
+                padding: 12px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <h1>Introduction to ICT — 20 Multiple Choice Questions</h1>
+            <div class="small">(Built with HTML/CSS/JS — open this file in your browser)</div>
+        </header>
+
+        <div class="card" id="quizContainer"></div>
+
+        <div class="controls">
+            <button id="submitBtn">Submit Answers</button>
+            <button id="resetBtn" class="secondary">Reset</button>
+            <div style="margin-left:auto" class="small">Score will appear after submission.</div>
+        </div>
+
+        <div id="result" class="result" style="display:none"></div>
+
+        <footer>Made for quick classroom quizzes — ask me to customize or export to PDF.</footer>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "1. What does 'ICT' stand for?", a: ["Internet and Computer Technology", "Information and Communication Technology", "International Computer Tools", "Integrated Communication Tech"], correct: 1, explain: "ICT means Information and Communication Technology." },
+            { q: "2. What does 'IP' stand for in networking?", a: ["Internet Protocol", "Internal Processor", "Immediate Posting", "Internet Provider"], correct: 0, explain: "IP = Internet Protocol, used to identify devices on a network." },
+            { q: "3. What does 'WWW' stand for?", a: ["World Wide Web", "Wireless Web Wide", "Web With Widgets", "Wide World Web"], correct: 0, explain: "WWW stands for World Wide Web." },
+            { q: "4. Which device connects multiple networks and directs traffic between them?", a: ["Switch", "Router", "Printer", "Scanner"], correct: 1, explain: "A router directs traffic between networks." },
+            { q: "5. Which of these is an input device?", a: ["Monitor", "Keyboard", "Speaker", "Printer"], correct: 1, explain: "Keyboard is an input device." },
+            { q: "6. Which software is the system software?", a: ["Microsoft Word", "Operating System", "Web Browser", "Video Game"], correct: 1, explain: "Operating System is system software." },
+            { q: "7. Which file extension is commonly used for web pages?", a: [".docx", ".exe", ".html", ".xlsx"], correct: 2, explain: ".html is used for web pages." },
+            { q: "8. What is the main purpose of an email client?", a: ["To browse websites", "To send and receive emails", "To edit videos", "To manage hardware drivers"], correct: 1, explain: "Email clients send and receive electronic mail." },
+            { q: "9. Which of the following is an example of cloud storage?", a: ["USB flash drive", "Dropbox", "External hard drive", "CD-ROM"], correct: 1, explain: "Dropbox is a cloud storage service." },
+            { q: "10. What is a URL?", a: ["Uniform Resource Locator", "Universal Resource Library", "Unique Resource Link", "User Retrieval List"], correct: 0, explain: "URL stands for Uniform Resource Locator (web address)." },
+            { q: "11. Which protocol secures HTTP traffic?", a: ["FTP", "SSH", "HTTPS", "SMTP"], correct: 2, explain: "HTTPS is secure HTTP (uses TLS/SSL)." },
+            { q: "12. What is 'bandwidth' in networking?", a: ["Amount of data that can be transmitted per unit time", "Number of connected devices", "Physical length of cable", "Type of router"], correct: 0, explain: "Bandwidth is data transfer capacity per time." },
+            { q: "13. Which of the following is a spreadsheet program?", a: ["Microsoft Excel", "Adobe Photoshop", "Notepad", "VLC Media Player"], correct: 0, explain: "Excel is a spreadsheet application." },
+            { q: "14. What does 'CPU' stand for?", a: ["Computer Processing Unit", "Central Processing Unit", "Control Program Utility", "Central Program Unit"], correct: 1, explain: "CPU = Central Processing Unit." },
+            { q: "15. Which is an example of an operating system?", a: ["Windows 10", "Microsoft Word", "Chrome", "Instagram"], correct: 0, explain: "Windows 10 is an OS." },
+            { q: "16. What is phishing?", a: ["A networking protocol", "A way to catch fish", "A type of cyber attack that tricks users into revealing information", "A file compression method"], correct: 2, explain: "Phishing is a social-engineering attack to steal info." },
+            { q: "17. Which storage is fastest?", a: ["HDD", "SSD", "CD-ROM", "Floppy disk"], correct: 1, explain: "SSD is faster than HDDs." },
+            { q: "18. What is an IP address used for?", a: ["To identify a website's owner", "To uniquely identify a device on a network", "To encrypt data", "To store files"], correct: 1, explain: "IP addresses identify devices on networks." },
+            { q: "19. Which language is primarily used for structuring web pages?", a: ["CSS", "JavaScript", "HTML", "Python"], correct: 2, explain: "HTML structures content; CSS styles it; JS makes it interactive." },
+            { q: "20. What is the main function of a web browser?", a: ["Edit images", "Display web pages", "Store files", "Compile code"], correct: 1, explain: "A browser fetches and displays web pages." }
+        ];
+
+        function buildQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            questions.forEach((q, i) => {
+                const div = document.createElement('div');
+                div.className = 'question';
+                div.dataset.index = i;
+                const title = document.createElement('div');
+                title.className = 'q-title';
+                title.textContent = `${q.q}`;
+                div.appendChild(title);
+
+                const opts = document.createElement('div');
+                opts.className = 'options';
+
+                q.a.forEach((opt, j) => {
+                    const label = document.createElement('label');
+                    label.className = 'option';
+                    label.innerHTML = `\n        <input type=\"radio\" name=\"q${i}\" value=\"${j}\">\n        <span>${opt}</span>\n      `;
+                    opts.appendChild(label);
+                    // clicking the whole label checks the input (native behavior)
+                });
+
+                div.appendChild(opts);
+                container.appendChild(div);
+            });
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '';
+
+            questions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name=q${i}]:checked`);
+                const qDiv = document.querySelector(`.question[data-index='${i}']`);
+                qDiv.classList.remove('correct', 'wrong');
+                // clear small explainers
+                const prev = qDiv.querySelector('.explain'); if (prev) prev.remove();
+
+                if (selected && Number(selected.value) === q.correct) {
+                    score++;
+                    qDiv.classList.add('correct');
+                } else {
+                    qDiv.classList.add('wrong');
+                }
+
+                const explain = document.createElement('div');
+                explain.className = 'explain small';
+                explain.style.marginTop = '8px';
+                explain.textContent = `Answer: ${q.a[q.correct]}. ${q.explain || ''}`;
+                qDiv.appendChild(explain);
+            });
+
+            resultDiv.innerHTML = `<strong>Your score: ${score} / ${questions.length}</strong>\n\n` +
+                `<div class="small">Percentage: ${Math.round((score / questions.length) * 100)}%</div>`;
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+            document.getElementById('result').style.display = 'none';
+            document.querySelectorAll('.question').forEach(q => { q.classList.remove('correct', 'wrong'); const e = q.querySelector('.explain'); if (e) e.remove(); });
+        }
+
+        // initial
+        buildQuiz();
+
+        // bind
+        document.getElementById('submitBtn').addEventListener('click', gradeQuiz);
+        document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+
+    </script>
+</body>
+
+</html>
